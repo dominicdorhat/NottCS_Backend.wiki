@@ -40,11 +40,12 @@ urlpatterns = [
     path('token/', include('jwt_auth.urls')),
 ]
 ```
-To obtain authentication token use this endpoint
+## To obtain authentication token use this endpoint
 `/api-token-auth/`    
-
-To refresh authentication token use this endpoint
+![gettoken](https://user-images.githubusercontent.com/30463224/36384148-4aa8f2a6-15c9-11e8-8a71-febfa1bf5d1d.PNG)     
+## To refresh authentication token use this endpoint
 `/api-token-refresh/`    
-
-To verify authentication token use this endpoint
+You need to include the original token to be able to refresh the token    
+![refreshtoken](https://user-images.githubusercontent.com/30463224/36384195-6d053c38-15c9-11e8-8951-5648d4a84a41.PNG)      
+## To verify authentication token use this endpoint
 `/api-token-verify/`
