@@ -47,4 +47,6 @@ urlpatterns = [
 You need to include the original token to be able to refresh the token    
 ![refreshtoken](https://user-images.githubusercontent.com/30463224/36384195-6d053c38-15c9-11e8-8951-5648d4a84a41.PNG)      
 ## To verify authentication token use this endpoint
-`/api-token-verify/`
+`/api-token-verify/`       
+![access](https://user-images.githubusercontent.com/33518817/36468628-14ef3fce-171f-11e8-8962-6feb25ff79cd.PNG)
+
