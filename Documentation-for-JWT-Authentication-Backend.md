@@ -1,5 +1,5 @@
 ## Django settings
-To use this, update your settings with these below
+To use this, update your settings with these below:
 ```
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -39,14 +39,31 @@ urlpatterns = [
     path('token/', include('jwt_auth.urls')),
 ]
 ```
+There will be 3 endpoints for getting token, refreshing token, and verifying token.   
+`/api-token-auth/`     
+`/api-token-refresh/`      
+`/api-token-verify/`      
+All endpoints requires to use POST method.      
+```
+POST /api-token-auth/     Gets JWT authentication token     
+POST /api-token-refresh/  Refreshes JWT authentication token      
+POST /api-token-verify/   Verifies JWT authentication token       
+```
 ## To obtain authentication token use this endpoint
-`/api-token-auth/`    
+`/api-token-auth/`      
+You need to include username and password inside the body for it to work.    
 ![gettoken](https://user-images.githubusercontent.com/30463224/36384148-4aa8f2a6-15c9-11e8-8a71-febfa1bf5d1d.PNG)     
 ## To refresh authentication token use this endpoint
 `/api-token-refresh/`    
-You need to include the original token to be able to refresh the token    
-![refreshtoken](https://user-images.githubusercontent.com/30463224/36384195-6d053c38-15c9-11e8-8951-5648d4a84a41.PNG)      
+You need to include the original token to be able to refresh the token.    
+![newrefresh](https://user-images.githubusercontent.com/33518817/36469587-aca9cf7a-1722-11e8-9d6a-c232075a7ab3.PNG)       
+## To verify the token is working use this endpoint
+`/api-token-verify/`     
+The token must be inside the body for it to return a 200 response. Otherwise, it will return a 400 Bad Request as well as an error identifying why the token was invalid.               
+![verify](https://user-images.githubusercontent.com/33518817/36468916-40893210-1720-11e8-90a4-f3d832616931.PNG)      
+      
 ## Usage of this Authentication App
-Any view that implements this authentication class will now require a valid JWT Access token.       
-![access](https://user-images.githubusercontent.com/33518817/36468628-14ef3fce-171f-11e8-8962-6feb25ff79cd.PNG)
+Any view that implements this authentication class will now require a valid JWT Access token.     
+To authenticate simply use a Authorization Header with JWT attached at the start of the token.             
+![access](https://user-images.githubusercontent.com/33518817/36469695-12d02a7e-1723-11e8-95c3-226c2164ca9c.PNG)
 
